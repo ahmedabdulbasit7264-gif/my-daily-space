@@ -1,0 +1,584 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --cream: #f8f3eb;
+    --paper: #fffdf9;
+    --brown: #46352c;
+    --brown-light: #725b4d;
+    --gold: #b58a50;
+    --gold-light: #e8d5b6;
+    --muted: #918477;
+    --border: rgba(92, 69, 49, .13);
+    --shadow: 0 18px 55px rgba(53, 38, 26, .12);
+    --radius: 22px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--brown);
+    background:
+        linear-gradient(rgba(35, 27, 21, .48), rgba(35, 27, 21, .60)),
+        url('/static/Images/background.jpg') center / cover fixed no-repeat;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* LOGIN PAGE */
+
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 30px 18px;
+    position: relative;
+}
+
+.background-wash {
+    position: fixed;
+    inset: 0;
+    background: rgba(37, 27, 19, .20);
+    pointer-events: none;
+}
+
+.login-shell {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+}
+
+.login-card {
+    background: rgba(255, 252, 246, .95);
+    border: 1px solid rgba(255, 255, 255, .65);
+    border-radius: 30px;
+    padding: 38px 34px;
+    box-shadow: 0 28px 90px rgba(0, 0, 0, .25);
+    backdrop-filter: blur(18px);
+    text-align: center;
+}
+
+.login-profile {
+    width: 94px;
+    height: 94px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 8px 25px rgba(75, 52, 32, .20);
+    margin-bottom: 19px;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 18px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--brown);
+    color: #fff9ee;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.login-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 8vw, 42px);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.login-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.login-form {
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.form-group input {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 15px 16px;
+    border-radius: 13px;
+    color: var(--brown);
+    font-size: 14px;
+    transition: .2s;
+}
+
+.form-group input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(181, 138, 80, .10);
+    outline: none;
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 65px;
+}
+
+.show-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.primary-button,
+.login-button {
+    border: 0;
+    background: var(--brown);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 13px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.primary-button:hover,
+.login-button:hover {
+    background: #6a4e3c;
+    transform: translateY(-2px);
+}
+
+.login-button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.form-error {
+    color: #b3483e;
+    font-size: 12px;
+    margin-top: 14px;
+    text-align: center;
+    min-height: 18px;
+}
+
+.login-footnote {
+    margin-top: 27px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.4px;
+}
+
+/* DASHBOARD */
+
+.dashboard-page {
+    min-height: 100vh;
+    padding: 28px 18px 50px;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 25px;
+    border-radius: 20px;
+    background: rgba(255, 252, 246, .94);
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-mark-small {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    background: var(--brown);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-family: 'Playfair Display', serif;
+}
+
+.brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.logout-button {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--brown);
+    border-radius: 12px;
+    padding: 11px 17px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.logout-button:hover {
+    background: var(--brown);
+    color: white;
+}
+
+.dashboard-content {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 35px;
+    border-radius: var(--radius);
+    background: rgba(255, 252, 246, .95);
+    box-shadow: var(--shadow);
+}
+
+.welcome-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 5vw, 38px);
+    margin-bottom: 9px;
+}
+
+.welcome-description {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.profile-image {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .12);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dashboard-card,
+.card,
+.panel {
+    background: rgba(255, 252, 246, .96);
+    border: 1px solid rgba(255, 255, 255, .65);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+}
+
+.card-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.dashboard-card h2,
+.dashboard-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+.dashboard-card h2 {
+    font-size: 25px;
+}
+
+.dashboard-card h3 {
+    font-size: 23px;
+}
+
+.card-description,
+.empty-message {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 9px;
+    background: #eee5d8;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 18px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--gold), #d5b17c);
+    border-radius: 20px;
+    transition: width .4s ease;
+}
+
+.section-card {
+    padding: 30px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 23px;
+}
+
+.task-form {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.task-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #faf6ef;
+    padding: 14px;
+    border-radius: 12px;
+}
+
+.task-item span {
+    flex: 1;
+    font-size: 13px;
+}
+
+.task-item.completed span {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.task-item input[type="checkbox"] {
+    accent-color: var(--gold);
+    width: 17px;
+    height: 17px;
+}
+
+.delete-button {
+    border: 0;
+    background: transparent;
+    color: #a65b4c;
+    font-size: 17px;
+    padding: 5px;
+}
+
+#dailyNotes,
+textarea {
+    width: 100%;
+    resize: vertical;
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 13px;
+    padding: 16px;
+    color: var(--brown);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 17px 0;
+}
+
+.dashboard-footer {
+    text-align: center;
+    padding: 30px 10px 0;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* NAVIGATION TABS */
+
+.dashboard-tabs {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    padding: 12px;
+    background: rgba(255, 252, 246, .95);
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+}
+
+.tab-button {
+    border: 0;
+    background: transparent;
+    color: var(--brown-light);
+    padding: 12px 17px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.tab-button:hover,
+.tab-button.active {
+    background: var(--brown);
+    color: white;
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+/* HISTORY */
+
+.history-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.history-item:last-child {
+    border-bottom: 0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+    .dashboard-page {
+        padding: 14px 12px 35px;
+    }
+
+    .dashboard-header {
+        padding: 16px;
+    }
+
+    .brand h1 {
+        font-size: 18px;
+    }
+
+    .welcome-section {
+        padding: 24px 19px;
+    }
+
+    .profile-image {
+        width: 61px;
+        height: 61px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card,
+    .section-card {
+        padding: 21px;
+    }
+
+    .task-form {
+        flex-direction: column;
+    }
+
+    .task-form button {
+        width: 100%;
+    }
+
+    .dashboard-tabs {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+    }
+
+    .tab-button {
+        white-space: nowrap;
+    }
+
+    .login-card {
+        padding: 32px 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

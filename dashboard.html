@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#46352c">
+    <title>Dashboard | My Daily Space</title>
+
+    <link rel="stylesheet" href="/static/CSS/style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="app-container">
+
+    <header class="dashboard-header">
+        <div class="brand">
+            <div class="brand-mark-small">DS</div>
+            <div>
+                <p class="eyebrow">YOUR PERSONAL ORGANISER</p>
+                <h1>My Daily Space</h1>
+            </div>
+        </div>
+
+        <button class="logout-button" id="logoutButton" type="button">
+            Log out ↗
+        </button>
+    </header>
+
+    <nav class="dashboard-tabs" aria-label="Dashboard navigation">
+        <button class="tab-button active" data-tab="home">Overview</button>
+        <button class="tab-button" data-tab="tasks">My Tasks</button>
+        <button class="tab-button" data-tab="habits">My Habits</button>
+        <button class="tab-button" data-tab="calendar">Calendar</button>
+        <button class="tab-button" data-tab="notes">Daily Notes</button>
+        <button class="tab-button" data-tab="history">History</button>
+    </nav>
+
+    <main class="dashboard-content">
+
+        <!-- OVERVIEW -->
+        <section class="tab-panel active" id="home">
+
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">YOUR SPACE, YOUR PACE</p>
+                    <h2 id="welcomeTitle">Welcome to your daily space, Basit.</h2>
+                    <p class="welcome-description">
+                        Plan your day. Build better habits. Make progress.
+                    </p>
+                </div>
+
+                <img
+                    src="/static/Images/profile.jpg"
+                    alt="Profile picture"
+                    class="profile-image"
+                >
+            </section>
+
+            <section class="dashboard-grid">
+                <article class="dashboard-card">
+                    <p class="card-label">DAILY PROGRESS</p>
+                    <h3 id="progressText">0% completed</h3>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="card-description" id="progressDescription">
+                        Every small step counts.
+                    </p>
+                </article>
+
+                <article class="dashboard-card">
+                    <p class="card-label">TODAY</p>
+                    <h3 id="todayDate">Loading...</h3>
+                    <p class="card-description">Make today meaningful.</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <p class="card-label">TOTAL TASKS</p>
+                    <h3 id="totalTasks">0</h3>
+                    <p class="card-description">Tasks in your planner.</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <p class="card-label">YOUR HABITS</p>
+                    <h3 id="totalHabits">0</h3>
+                    <p class="card-description">Routines you're building.</p>
+                </article>
+            </section>
+
+            <section class="dashboard-card section-card">
+                <p class="card-label">A LITTLE REMINDER</p>
+                <h2>Progress over perfection.</h2>
+                <p class="card-description">
+                    You don't have to do everything today.
+                    Just take the next meaningful step.
+                </p>
+            </section>
+
+        </section>
+
+        <!-- TASKS -->
+        <section class="tab-panel" id="tasks">
+            <section class="dashboard-card section-card">
+                <p class="card-label">STAY FOCUSED</p>
+                <h2>My Tasks</h2>
+                <p class="card-description">
+                    Write down what you need to accomplish.
+                </p>
+
+                <form id="taskForm" class="task-form">
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="What do you need to do?"
+                        required
+                    >
+                    <button type="submit" class="primary-button">
+                        Add task +
+                    </button>
+                </form>
+
+                <div id="taskList" class="task-list">
+                    <p class="empty-message">Loading your tasks...</p>
+                </div>
+            </section>
+        </section>
+
+        <!-- HABITS -->
+        <section class="tab-panel" id="habits">
+            <section class="dashboard-card section-card">
+                <p class="card-label">BUILD GOOD ROUTINES</p>
+                <h2>My Habits</h2>
+                <p class="card-description">
+                    Small actions, repeated consistently.
+                </p>
+
+                <form id="habitForm" class="task-form">
+                    <input
+                        type="text"
+                        id="habitInput"
+                        placeholder="Add a habit you want to build"
+                        required
+                    >
+                    <button type="submit" class="primary-button">
+                        Add habit +
+                    </button>
+                </form>
+
+                <div id="habitList" class="task-list">
+                    <p class="empty-message">Loading your habits...</p>
+                </div>
+            </section>
+        </section>
+
+        <!-- CALENDAR -->
+        <section class="tab-panel" id="calendar">
+            <section class="dashboard-card section-card">
+                <p class="card-label">PLAN AHEAD</p>
+                <h2>My Calendar</h2>
+                <p class="card-description">
+                    Choose a date to organise your day.
+                </p>
+
+                <input type="date" id="calendarDate">
+
+                <div id="calendarMessage" class="card-description">
+                    Select a date to get started.
+                </div>
+            </section>
+        </section>
+
+        <!-- NOTES -->
+        <section class="tab-panel" id="notes">
+            <section class="dashboard-card section-card">
+                <p class="card-label">YOUR THOUGHTS</p>
+                <h2>Daily Notes</h2>
+                <p class="card-description">
+                    Keep your ideas, reflections and plans here.
+                </p>
+
+                <textarea
+                    id="dailyNotes"
+                    rows="8"
+                    placeholder="Write your thoughts here..."
+                ></textarea>
+
+                <button
+                    class="primary-button"
+                    id="saveNotesButton"
+                    type="button"
+                >
+                    Save notes
+                </button>
+
+                <p id="notesMessage" class="card-description"></p>
+            </section>
+        </section>
+
+        <!-- HISTORY -->
+        <section class="tab-panel" id="history">
+            <section class="dashboard-card section-card">
+                <p class="card-label">YOUR JOURNEY</p>
+                <h2>Activity History</h2>
+                <p class="card-description">
+                    A record of your recent planner activities.
+                </p>
+
+                <div id="historyList">
+                    <p class="empty-message">Loading your history...</p>
+                </div>
+            </section>
+        </section>
+
+    </main>
+
+    <footer class="dashboard-footer">
+        MY DAILY SPACE · ONE DAY AT A TIME
+    </footer>
+
+</div>
+
+<script src="/static/JS/storage.js"></script>
+<script src="/static/JS/auth.js"></script>
+<script src="/static/JS/tasks.js"></script>
+<script src="/static/JS/habits.js"></script>
+<script src="/static/JS/calendar.js"></script>
+<script src="/static/JS/app.js"></script>
+
+</body>
+</html>

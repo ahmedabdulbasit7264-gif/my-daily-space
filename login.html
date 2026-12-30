@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#46352c">
+    <title>Login | My Daily Space</title>
+
+    <link rel="stylesheet" href="/static/CSS/style.css">
+</head>
+
+<body>
+    <main class="login-page">
+        <div class="background-wash"></div>
+
+        <div class="login-shell">
+            <section class="login-card">
+
+                <img
+                    src="/static/Images/profile.jpg"
+                    alt="Basit's profile"
+                    class="login-profile"
+                >
+
+                <p class="eyebrow">YOUR PERSONAL ORGANISER</p>
+
+                <h1>My Daily Space</h1>
+
+                <p class="login-subtitle">
+                    A calmer place to plan, focus and grow.
+                    Welcome to your personal space.
+                </p>
+
+                <form id="loginForm" class="login-form">
+
+                    <div class="form-group">
+                        <label for="loginName">Your name</label>
+                        <input
+                            type="text"
+                            id="loginName"
+                            name="name"
+                            placeholder="Enter your name"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+
+                        <div class="password-wrap">
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                id="togglePassword"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="login-button"
+                        id="loginButton"
+                    >
+                        Enter your space ↗
+                    </button>
+
+                    <p class="form-error" id="loginError" role="alert"></p>
+
+                </form>
+
+                <p class="login-footnote">
+                    PRIVATE SPACE · ONE DAY AT A TIME
+                </p>
+
+            </section>
+        </div>
+    </main>
+
+    <script src="/static/JS/auth.js"></script>
+</body>
+</html>
